@@ -1,0 +1,19 @@
+# .NET build outputs and user/IDE files
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+
+# Local SQLite sync state
+*.db
+*.db-shm
+*.db-wal
+bonfiresms-sync.db
+
+# OS files
+.DS_Store
+Thumbs.db

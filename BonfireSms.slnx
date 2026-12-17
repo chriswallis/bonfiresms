@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BonfireSms.Api/BonfireSms.Api.csproj" />
+  <Project Path="BonfireSms.Core/BonfireSms.Core.csproj" />
+  <Project Path="BonfireSms.Sync/BonfireSms.Sync.csproj" />
+</Solution>

@@ -1,0 +1,131 @@
+<div class="back-link-row">
+  <a routerLink="/cadets" class="back-link">&larr; Back to Cadets</a>
+</div>
+
+@if (error()) {
+  <div class="alert alert-error">{{ error() }}</div>
+}
+
+@if (loading()) {
+  <div class="card empty-state">Loading cadet details...</div>
+} @else if (cadet(); as c) {
+  <div class="card profile-card">
+    <div class="profile-header">
+      <div>
+        <div class="rank-label">{{ c.rank || 'Cadet' }}</div>
+        <h1>{{ c.firstname }} {{ c.surname }}</h1>
+        @if (c.cin) {
+          <span class="badge mono">CIN: {{ c.cin }}</span>
+        }
+      </div>
+      <div class="profile-actions">
+        <button class="btn btn-danger" type="button" (click)="deleteCadet()">Delete</button>
+      </div>
+    </div>
+
+    <dl class="detail-grid">
+      <div>
+        <dt>Flight</dt>
+        <dd>{{ c.flight || '—' }}</dd>
+      </div>
+      <div>
+        <dt>Classification</dt>
+        <dd>{{ c.classification || '—' }}</dd>
+      </div>
+      <div>
+        <dt>Birthday</dt>
+        <dd>{{ c.birthday || '—' }}</dd>
+      </div>
+      <div>
+        <dt>Qualifications</dt>
+        <dd>{{ c.qualifications.length }}</dd>
+      </div>
+      <div>
+        <dt>Weapons Handling Tests</dt>
+        <dd>{{ c.weaponsHandlingTests.length }}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <section class="section">
+    <h2>Qualifications ({{ c.qualifications.length }})</h2>
+    @if (c.qualifications.length === 0) {
+      <div class="card empty-state">No qualifications recorded.</div>
+    } @else {
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Date Awarded</th>
+              <th>Date Expires</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (q of sortedQualifications(); track q.id || $index) {
+              <tr>
+                <td class="name-cell">{{ q.name }}</td>
+                <td>{{ q.dateAwarded || '—' }}</td>
+                <td>{{ q.dateExpires || '—' }}</td>
+                <td>
+                  <span
+                    class="badge"
+                    [class.badge-success]="isExpiryCurrent(q.dateExpires)"
+                    [class.badge-muted]="!isExpiryCurrent(q.dateExpires)"
+                  >
+                    {{ isExpiryCurrent(q.dateExpires) ? 'Current' : 'Not Current' }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+
+  <section class="section">
+    <h2>Weapons Handling Tests ({{ c.weaponsHandlingTests.length }})</h2>
+    @if (c.weaponsHandlingTests.length === 0) {
+      <div class="card empty-state">No weapons handling tests recorded.</div>
+    } @else {
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Expires</th>
+              <th>Awarded By</th>
+              <th>Revoked</th>
+              <th>Revoked By</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (w of sortedWeaponsHandlingTests(); track w.id || $index) {
+              <tr>
+                <td class="name-cell">{{ w.category }}</td>
+                <td>{{ w.date || '—' }}</td>
+                <td>{{ w.expires || '—' }}</td>
+                <td>{{ w.awardedBy || '—' }}</td>
+                <td>{{ w.revoked || '—' }}</td>
+                <td>{{ w.revokedBy || '—' }}</td>
+                <td>
+                  <span
+                    class="badge"
+                    [class.badge-success]="isExpiryCurrent(w.expires)"
+                    [class.badge-muted]="!isExpiryCurrent(w.expires)"
+                  >
+                    {{ isExpiryCurrent(w.expires) ? 'Current' : 'Not Current' }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+}

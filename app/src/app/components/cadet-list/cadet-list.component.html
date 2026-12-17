@@ -1,0 +1,72 @@
+<div class="page-header">
+  <div>
+    <h1>Cadets</h1>
+    <p class="subtitle">Select a cadet to view qualifications and weapons handling tests.</p>
+  </div>
+</div>
+
+<div class="toolbar">
+  <input
+    class="search-input"
+    type="search"
+    [ngModel]="search()"
+    (ngModelChange)="onSearchChange($event)"
+    placeholder="Search by name, rank, CIN, flight, or classification..."
+  />
+  <span class="count-label">{{ cadets().length }} cadet(s)</span>
+</div>
+
+@if (error()) {
+  <div class="alert alert-error">{{ error() }}</div>
+}
+
+@if (loading()) {
+  <div class="card empty-state">Loading cadets...</div>
+} @else if (cadets().length === 0) {
+  <div class="card empty-state">No cadets found.</div>
+} @else {
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Name</th>
+          <th>CIN</th>
+          <th>Flight</th>
+          <th>Classification</th>
+          <th>Birthday</th>
+          <th>Qualifications</th>
+          <th>WHT</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (cadet of cadets(); track cadet.id) {
+          <tr class="clickable-row" (click)="viewCadet(cadet.id)">
+            <td>{{ cadet.rank || '—' }}</td>
+            <td class="name-cell">{{ cadet.firstname }} {{ cadet.surname }}</td>
+            <td class="mono">{{ cadet.cin || '—' }}</td>
+            <td>{{ cadet.flight || '—' }}</td>
+            <td>{{ cadet.classification || '—' }}</td>
+            <td>{{ cadet.birthday || '—' }}</td>
+            <td>
+              <span class="badge">{{ cadet.qualifications.length }}</span>
+            </td>
+            <td>
+              <span class="badge">{{ cadet.weaponsHandlingTests.length }}</span>
+            </td>
+            <td class="actions-cell">
+              <button
+                class="btn btn-sm btn-danger"
+                type="button"
+                (click)="deleteCadet($event, cadet)"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

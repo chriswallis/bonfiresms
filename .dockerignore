@@ -1,0 +1,6 @@
+**/.git
+**/bin
+**/obj
+app/node_modules
+app/dist
+.vs
